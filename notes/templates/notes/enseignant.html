@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails d'un enseignant</title>
+</head>
+<body>  
+    <h1>Informations de l'enseignant</h1>
+    <table border="4px">
+        <thead>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Sexe</th>
+            <th>Date de Naissance</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ teacher.nom }}</td>
+                <td>{{ teacher.prenom }}</td>
+                <td>{{ teacher.sexe }}</td>
+                <td>{{ teacher.date_naissance }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="{% url 'notes:enseignants' %}">Retour à la liste des enseignants</a>
+</body>
+</html>

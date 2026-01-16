@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de l'Élève</title>
+</head>
+<body>  
+    <h1>Informations de l'élève</h1>
+    <table border="4px">
+        <thead>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Sexe</th>
+            <th>Date de Naissance</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ student.nom }}</td>
+                <td>{{ student.prenom }}</td>
+                <td>{{ student.sexe }}</td>
+                <td>{{ student.date_naissance }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Matières suivies</h2>
+    <table border="1px">
+        <thead>
+            <th>Nom de la Matière</th>
+            <th>Enseignant</th>
+            <th>Action</th>
+        </thead>
+        <tbody>
+            {% for matiere in matieres %}
+                <tr>
+                    <td>{{ matiere.nom }}</td>
+                    <td>{{ matiere.enseignant.nom }}</td>  
+                    <td>
+                        <a href="{% url 'notes:add_note' student.id matiere.id  %}">
+                        Ajouter Note
+                    </a>
+                    </td>
+                </tr>    
+                
+            {% empty %}
+                <tr>
+                    <td colspan="2">Aucune matière suivie</td>
+                
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'notes:eleves' %}">Retour à la liste des élèves</a>
+</body>
+</html>

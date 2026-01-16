@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>  
+        <h2>Statistique globales </h2></br>
+            <ul>
+                nombre d'eleves : {{nbre_eleves}}</br>
+                </br>
+                nombre d'enseignant : {{nbre_enseignant}}</br>
+                </br>
+                nombre de matiere : {{nbre_matiere}}</br>
+                </br>
+                nombre de notes : {{nbre_notes}}</br>
+
+            </ul>
+            
+           
+        
+
+        <h2>Moyenne par matieres</h2></br>
+            <table border="2px">
+            <thead>
+                <th>Nom</th>
+                <th>Moyenne</th>
+            </thead>
+            <tbody>
+                {% for matiere in matiere %}
+                <tr>
+                    <td>{{ matiere.nom }}</td>
+                    <td>{{ moyenne_matiere }}</td>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+        </table>
+
+        
+
+        <h2>Moyenne par eleves</h2>
+        
+        <table border="2px">
+            <thead>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Moyenne</th>
+            </thead>
+            <tbody>
+                {% for eleve in eleve %}
+                <tr>
+                    <td>{{ eleve.nom }}</td>
+                    <td>{{ eleve.prenom }}</td>
+                    <th>{{moyenne_generale}}</th>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+        </table>
+
+
+        <h2>Top 5 eleves</h2>
+
+        <h2>Statistique par niveau</h2>
+
+</body>
+</html>

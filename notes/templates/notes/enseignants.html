@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>  
+        <h1>Listes des enseignants</h1>
+        <table border="4px">
+            <thead>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Sexe</th>
+                <th>DateNaissance</th>
+                <th>Actions</th>
+            </thead>
+            <tbody>
+                {% for teachers in teachers %}
+                <tr>
+                    <td>{{ teachers.nom }}</td>
+                    <td>{{ teachers.prenom }}</td>
+                    <td>{{ teachers.sexe }}</td>
+                    <td>{{ teachers.date_naissance }}</td>
+                    <td>
+                        <a href="{% url 'notes:detail_enseignant' teachers.id%}">
+                        Detail
+                    </a>
+
+                    <a href="{% url 'notes:update_enseignant' teachers.id%}">
+                        Modification
+                    </a>
+                    </td>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+        </table>
+    
+    
+</body>
+</html>
